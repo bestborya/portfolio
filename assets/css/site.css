@@ -214,125 +214,52 @@ main,
 /* Hero */
 .hero {
   position: relative;
-  padding: 48px 0 0;
+  padding: 0;
   min-height: calc(100vh - 78px);
   display: grid;
-  align-items: end;
+  align-items: center;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse 60% 50% at 70% 40%, rgba(47, 123, 255, 0.14), transparent 65%),
-    linear-gradient(160deg, #071427 0%, #06101f 50%, #040b16 100%);
+  background: #06101f;
 }
 
-.hero-building {
+.hero-stage {
   position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: min(58vw, 820px);
+  inset: 0;
   background-size: cover;
-  background-position: center;
+  background-position: center right;
   background-repeat: no-repeat;
-  opacity: 0.92;
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(0, 0, 0, 0.35) 18%,
-    rgba(0, 0, 0, 0.85) 42%,
-    #000 68%
-  );
-  mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(0, 0, 0, 0.35) 18%,
-    rgba(0, 0, 0, 0.85) 42%,
-    #000 68%
-  );
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  filter: saturate(0.95) brightness(0.9);
-  pointer-events: none;
   z-index: 0;
-}
-
-.hero-building::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(6, 16, 31, 0.15) 0%,
-    transparent 35%,
-    rgba(4, 11, 22, 0.35) 100%
-  );
-}
-
-.hero-beams {
-  position: absolute;
-  inset: 0;
   pointer-events: none;
-  overflow: hidden;
-  z-index: 1;
 }
 
-.beam {
+.hero-person {
   position: absolute;
-  display: block;
-  height: 140%;
-  top: -20%;
-  right: 8%;
-  transform: skewX(-18deg);
-  background: linear-gradient(
-    180deg,
-    rgba(47, 123, 255, 0.05),
-    rgba(47, 123, 255, 0.28) 45%,
-    rgba(78, 161, 255, 0.08)
-  );
+  right: max(2vw, calc((100vw - 1180px) / 2 - 20px));
+  bottom: 0;
+  z-index: 2;
+  width: min(42vw, 520px);
+  pointer-events: none;
+  animation: heroRise 0.95s ease-out both;
 }
 
-.beam-1 {
-  right: 4%;
-  width: 16vw;
-  max-width: 180px;
-  animation: beamPulse 7s ease-in-out infinite;
-}
-
-.beam-2 {
-  right: 16%;
-  width: 24vw;
-  max-width: 280px;
-  opacity: 0.5;
-  animation: beamPulse 9s ease-in-out infinite 0.8s;
-}
-
-.beam-3 {
-  right: 30%;
-  width: 10vw;
-  max-width: 120px;
-  opacity: 0.35;
-  animation: beamPulse 11s ease-in-out infinite 1.4s;
-}
-
-@keyframes beamPulse {
-  0%,
-  100% {
-    filter: brightness(1);
-    transform: skewX(-18deg) translateY(0);
-  }
-  50% {
-    filter: brightness(1.22);
-    transform: skewX(-18deg) translateY(-10px);
-  }
+.hero-person img {
+  width: 100%;
+  height: auto;
+  max-height: min(90vh, 780px);
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.45));
 }
 
 .hero-grid {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 20px;
-  align-items: end;
+  grid-template-columns: minmax(280px, 560px) 1fr;
+  gap: 24px;
+  align-items: center;
   min-height: calc(100vh - 78px);
+  padding: 48px 0 56px;
 }
 
 .eyebrow {
@@ -408,33 +335,10 @@ main,
 }
 
 .hero-copy {
-  padding: 0 0 72px;
+  padding: 0;
   z-index: 3;
   max-width: 560px;
   animation: heroRise 0.85s ease-out both;
-}
-
-.hero-visual {
-  position: relative;
-  z-index: 3;
-  justify-self: end;
-  align-self: end;
-  width: min(460px, 100%);
-  display: flex;
-  justify-content: center;
-  animation: heroRise 0.95s ease-out 0.08s both;
-}
-
-.hero-visual img {
-  width: 100%;
-  max-height: min(86vh, 720px);
-  height: auto;
-  object-fit: contain;
-  object-position: bottom center;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.4));
 }
 
 .hero-actions .btn i {
@@ -969,53 +873,38 @@ main,
   }
 
   .hero {
-    align-items: start;
-    padding: 24px 0 0;
-    min-height: auto;
+    align-items: end;
+    min-height: 100svh;
   }
 
-  .hero-building {
-    width: 100%;
-    opacity: 0.55;
-    -webkit-mask-image: linear-gradient(
-      180deg,
-      rgba(0, 0, 0, 0.75) 0%,
-      rgba(0, 0, 0, 0.35) 55%,
-      transparent 100%
-    );
-    mask-image: linear-gradient(
-      180deg,
-      rgba(0, 0, 0, 0.75) 0%,
-      rgba(0, 0, 0, 0.35) 55%,
-      transparent 100%
-    );
+  .hero-stage {
+    background-position: 70% center;
+    opacity: 0.85;
+  }
+
+  .hero-person {
+    right: 50%;
+    transform: translateX(50%);
+    width: min(250px, 68vw);
+    bottom: 42%;
+  }
+
+  .hero-person img {
+    max-height: 42vh;
   }
 
   .hero-grid {
     grid-template-columns: 1fr;
-    align-items: start;
-    min-height: auto;
-    gap: 8px;
+    align-items: end;
+    min-height: 100svh;
+    padding: 24px 0 28px;
   }
 
   .hero-copy {
-    order: 2;
     max-width: none;
-    padding: 8px 0 40px;
-  }
-
-  .hero-visual {
-    order: 1;
-    justify-self: center;
-    width: min(260px, 70vw);
-  }
-
-  .hero-visual img {
-    max-height: 48vh;
-  }
-
-  .beam {
-    opacity: 0.3;
+    background: linear-gradient(180deg, transparent, rgba(4, 11, 22, 0.88) 28%, #040b16 100%);
+    margin: 0 -16px;
+    padding: 72px 16px 8px;
   }
 
   .about-grid {
