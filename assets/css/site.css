@@ -234,10 +234,10 @@ main,
 
 .hero-person {
   position: absolute;
-  right: max(2vw, calc((100vw - 1180px) / 2 - 20px));
+  right: max(1vw, calc((100vw - 1180px) / 2 - 40px));
   bottom: 0;
   z-index: 2;
-  width: min(42vw, 520px);
+  width: min(46vw, 560px);
   pointer-events: none;
   animation: heroRise 0.95s ease-out both;
 }
@@ -245,7 +245,7 @@ main,
 .hero-person img {
   width: 100%;
   height: auto;
-  max-height: min(90vh, 780px);
+  max-height: min(92vh, 820px);
   object-fit: contain;
   object-position: bottom center;
   filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.45));
