@@ -214,10 +214,10 @@ main,
 /* Hero */
 .hero {
   position: relative;
-  padding: 48px 0 0;
+  padding: 48px 0 72px;
   min-height: calc(100vh - 78px);
   display: grid;
-  align-items: end;
+  align-items: center;
   overflow: hidden;
   background:
     radial-gradient(ellipse 70% 55% at 78% 42%, rgba(47, 123, 255, 0.18), transparent 60%),
@@ -288,9 +288,9 @@ main,
   position: relative;
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
-  gap: 24px;
-  align-items: end;
-  min-height: calc(100vh - 78px);
+  gap: 40px;
+  align-items: center;
+  min-height: calc(100vh - 180px);
 }
 
 .eyebrow {
@@ -366,33 +366,43 @@ main,
 }
 
 .hero-copy {
-  padding-bottom: 72px;
+  padding-bottom: 0;
   z-index: 2;
 }
 
 .hero-visual {
   position: relative;
   justify-self: end;
-  align-self: end;
-  width: min(480px, 100%);
+  align-self: center;
+  width: min(420px, 100%);
   z-index: 2;
   display: flex;
   justify-content: center;
   animation: heroRise 0.9s ease-out both;
 }
 
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  border-radius: 36px;
+  background: linear-gradient(145deg, rgba(47, 123, 255, 0.45), transparent 55%);
+  filter: blur(18px);
+  z-index: 0;
+}
+
 .hero-visual img {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-height: min(88vh, 760px);
-  height: auto;
-  object-fit: contain;
-  object-position: bottom center;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.45));
+  aspect-ratio: 3 / 4;
+  max-height: min(78vh, 640px);
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: var(--shadow);
+  filter: none;
 }
 
 @keyframes heroRise {
@@ -924,27 +934,23 @@ main,
 
   .hero {
     align-items: start;
-    padding-top: 24px;
+    padding: 28px 0 48px;
   }
 
   .hero-grid {
     align-items: start;
     min-height: auto;
-    gap: 8px;
-  }
-
-  .hero-copy {
-    padding-bottom: 40px;
+    gap: 24px;
   }
 
   .hero-visual {
     justify-self: center;
     order: -1;
-    width: min(280px, 78vw);
+    width: min(300px, 82vw);
   }
 
   .hero-visual img {
-    max-height: 52vh;
+    max-height: 48vh;
   }
 
   .beam {
