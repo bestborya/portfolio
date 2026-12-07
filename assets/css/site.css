@@ -225,10 +225,10 @@ main,
 .hero-photo {
   position: absolute;
   inset: 0;
-  background-size: cover;
-  background-position: 72% center;
+  background-size: auto 88%;
+  background-position: right 4% center;
   background-repeat: no-repeat;
-  transform: scale(1.02);
+  transform: scale(1);
   animation: heroKen 18s ease-in-out infinite alternate;
 }
 
@@ -310,10 +310,10 @@ main,
 
 @keyframes heroKen {
   from {
-    transform: scale(1.02) translate3d(0, 0, 0);
+    transform: scale(1) translate3d(0, 0, 0);
   }
   to {
-    transform: scale(1.06) translate3d(-1.2%, 0, 0);
+    transform: scale(1.03) translate3d(-0.8%, 0, 0);
   }
 }
 
@@ -944,7 +944,8 @@ main,
   }
 
   .hero-photo {
-    background-position: 65% center;
+    background-size: auto 78%;
+    background-position: center 18%;
   }
 
   .hero-shade {
