@@ -237,18 +237,41 @@ main,
   right: max(1vw, calc((100vw - 1180px) / 2 - 40px));
   bottom: 0;
   z-index: 2;
-  width: min(46vw, 560px);
+  width: min(48vw, 580px);
   pointer-events: none;
   animation: heroRise 0.95s ease-out both;
 }
 
+.hero-person::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  transform: translateX(-50%);
+  width: 78%;
+  height: 70%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(78, 161, 255, 0.28) 0%,
+    rgba(47, 123, 255, 0.12) 42%,
+    transparent 72%
+  );
+  filter: blur(8px);
+  z-index: 0;
+  pointer-events: none;
+}
+
 .hero-person img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: auto;
-  max-height: min(92vh, 820px);
+  max-height: min(94vh, 860px);
   object-fit: contain;
   object-position: bottom center;
-  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.45));
+  opacity: 1;
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.5));
 }
 
 .hero-grid {
