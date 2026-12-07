@@ -540,16 +540,21 @@ main,
   margin-bottom: 28px;
 }
 
-.resume-cards {
+.resume-columns {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 18px;
-  margin-bottom: 18px;
+  gap: 22px;
+  align-items: start;
+}
+
+.resume-col {
+  display: grid;
+  gap: 14px;
 }
 
 .resume-card {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto 1fr;
   gap: 16px;
   align-items: center;
   padding: 22px;
@@ -602,7 +607,7 @@ main,
 .resume-details {
   display: grid;
   gap: 12px;
-  margin-top: 12px;
+  margin-top: 0;
 }
 
 .resume-details article {
@@ -912,7 +917,7 @@ main,
   }
 
   .hero-grid,
-  .resume-cards,
+  .resume-columns,
   .contact-grid {
     grid-template-columns: 1fr;
   }
